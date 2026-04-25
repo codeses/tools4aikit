@@ -1,0 +1,39 @@
+name = "tools4aikit"
+# name = "mail-exhibit"
+main = "src/server.js"
+compatibility_date = "2024-01-01"
+keep_vars=true
+
+# D1 数据库绑定
+[[d1_databases]]
+binding = "TEMP_MAIL_DB"
+database_name = "tools4aikit" #你的d1数据库名称
+database_id = "b4695e53-bd2a-4d37-aeb5-185b8ac5ae06" # 你的database_id
+# 登录会话过期时间（单位：天，默认7天）
+# 环境变量
+[vars]
+# FORWARD_RULES="[{"prefix":"vip","email":"a@example.com"},{"prefix":"*","email":"example@qq.com"}]"
+ADMIN_NAME="coders"
+ADMIN_PASSWORD="110101.cai"
+GUEST_PASSWORD="110101.cai"
+JWT_TOKEN="110101.cai"
+JWT_TOKENGUEST_PASSWORD="110101.cai"
+SESSION_EXPIRE_DAYS="365"
+MAIL_DOMAIN="tools4aikit.com"
+RESEND_API_KEY="re_hhni3SDM_47EmJf9AT94mmTBWStsB4WGG"
+EMAIL_WEBHOOK_URL="http://152.70.242.84:9900"
+EMAIL_WEBHOOK_SECRET="110101.cai"
+EMAIL_WEBHOOK_TIMEOUT_MS="10000"
+
+
+
+# 静态资源目录（Workers + Assets）
+[assets]
+directory = "public"
+# 显式指定绑定名，确保在 Worker 中通过 env.ASSETS 可用
+binding = "ASSETS"
+
+
+# wrangler.toml (wrangler v3.88.0^) 日志服务
+# [observability.logs]
+# enabled = true
